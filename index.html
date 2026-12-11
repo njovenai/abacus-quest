@@ -1,0 +1,2768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FF6D00" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Zhuxinsuan Kids Academy — Theory, Practical & Belt Exams</title>
+  <link id="dynamic-manifest" rel="manifest" href="" />
+  <style>
+    :root {
+      --bg: #FFF9F2;
+      --surface: #FFFFFF;
+      --surface-2: #FFF1E0;
+      --primary: #FF6D00;
+      --primary-dark: #E65100;
+      --primary-soft: #FFF3E0;
+      --teal: #00897B;
+      --teal-soft: #E0F2F1;
+      --blue: #1565C0;
+      --blue-soft: #E3F2FD;
+      --purple: #6A1B9A;
+      --purple-soft: #F3E5F5;
+      --gold: #F9A825;
+      --gold-soft: #FFFDE7;
+      --green: #2E7D32;
+      --green-soft: #E8F5E9;
+      --red: #D84315;
+      --red-soft: #FBE9E7;
+      --text: #261C15;
+      --text-muted: #6D5D52;
+      --border: #EEDBC7;
+      --wood-frame: linear-gradient(180deg, #8D6E63 0%, #5D4037 55%, #3E2723 100%);
+      --wood-light: linear-gradient(180deg, #DEB887 0%, #C69C6D 50%, #A67B5B 100%);
+      --shadow-sm: 0 2px 6px rgba(38, 28, 21, 0.07);
+      --shadow-md: 0 6px 16px rgba(38, 28, 21, 0.12);
+      --radius-lg: 20px;
+      --radius-md: 15px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Nunito", "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      position: relative;
+      box-shadow: 0 0 40px rgba(0,0,0,0.06);
+    }
+
+    /* Top App Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(135deg, #FF6D00 0%, #F4511E 100%);
+      color: #FFFFFF;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(244, 81, 30, 0.28);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .mascot-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #FFF8E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #FFF3E0;
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .star-pill {
+      background: rgba(255,255,255,0.22);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #FFFDE7;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.2);
+      color: #FFFFFF;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-btn:active { transform: scale(0.9); }
+
+    /* Main Scroll Area */
+    .main-content {
+      flex: 1;
+      padding: 12px 12px calc(86px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-pane {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      animation: popIn 0.2s ease;
+    }
+
+    .tab-pane.active { display: flex; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .badge-orange { background: var(--primary-soft); color: var(--primary-dark); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .badge-gold { background: var(--gold-soft); color: #B26A00; border: 1px solid #FFE082; }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+
+    p.kid-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #00897B 0%, #00695C 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .hero-banner h2 {
+      margin: 0 0 4px;
+      font-size: 17.5px;
+      font-weight: 900;
+    }
+
+    .hero-banner p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #E0F2F1;
+      line-height: 1.4;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: rgba(255,255,255,0.22);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 7px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #FFD54F, #FF8F00);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #FFFDE7;
+      font-weight: 800;
+    }
+
+    /* Age Selector Bar */
+    .age-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--surface);
+      padding: 9px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+    }
+
+    .age-btn {
+      border: 2px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 7px 5px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .age-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .age-btn .age-emoji { font-size: 17px; display: block; }
+    .age-btn .age-label { font-size: 12px; font-weight: 800; color: var(--text); display: block; }
+    .age-btn .age-sub { font-size: 10px; font-weight: 700; color: var(--text-muted); }
+
+    /* Sub-switch pills (Theory vs 14-Day Quest, Rainbow vs Soroban) */
+    .segmented-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 13px;
+      padding: 11px 15px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.1s ease;
+    }
+
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 10px rgba(255, 109, 0, 0.28); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-tonal { background: var(--surface-2); color: var(--text); border: 1.5px solid var(--border); }
+    .btn-sm { padding: 8px 11px; font-size: 12.5px; border-radius: 10px; }
+    .btn-block { width: 100%; }
+
+    /* Theory Library Cards */
+    .theory-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .theory-tag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .color-legend-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .legend-pill {
+      border-radius: 10px;
+      padding: 6px 4px;
+      text-align: center;
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 900;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+
+    .quick-quiz-box {
+      background: var(--blue-soft);
+      border: 1.5px solid #90CAF9;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .mini-choice-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Phase Filter Chips */
+    .phase-filter {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* 14-Day Quest Cards */
+    .day-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+    }
+
+    .day-card.completed {
+      border-color: #81C784;
+      background: #F6FDF7;
+    }
+
+    .day-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .day-num-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      color: var(--primary-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .day-card.completed .day-num-box {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .day-num-box span:first-child { font-size: 9px; text-transform: uppercase; }
+    .day-num-box span:last-child { font-size: 16px; line-height: 1.1; }
+
+    .day-info { flex: 1; min-width: 0; }
+    .day-title { font-size: 14.5px; font-weight: 800; margin: 0 0 2px; }
+    .day-goal { font-size: 12px; color: var(--text-muted); margin: 0; }
+
+    .day-body {
+      display: none;
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 2px dashed var(--border);
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .day-card.open .day-body { display: flex; }
+
+    .track-box {
+      border-radius: 11px;
+      padding: 10px 11px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .track-theory { background: var(--blue-soft); border: 1.5px solid #BBDEFB; }
+    .track-wood { background: var(--gold-soft); border: 1.5px solid #FFE082; }
+    .track-app { background: var(--teal-soft); border: 1.5px solid #B2DFDB; }
+
+    /* =========================================================
+       DUAL ABACUS LAB:
+       1) RAINBOW 10x10 PHYSICAL TWIN (Matches user's photo!)
+       2) 1:4 SPEED SOROBAN
+       ========================================================= */
+    .abacus-readout-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #3E2723;
+      color: #FFF8F2;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+    }
+
+    .readout-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #FFCC80;
+      font-weight: 800;
+    }
+
+    .readout-value {
+      font-size: 30px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #FFD54F;
+    }
+
+    /* Rainbow 10x10 Wooden Frame (Exact replica of attached photo) */
+    .rainbow-frame {
+      background: var(--wood-light);
+      border: 8px solid #A67B5B;
+      border-radius: 16px;
+      padding: 8px 6px;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.28), 0 6px 16px rgba(38,28,21,0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+
+    .rainbow-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+    }
+
+    .rainbow-place-tag {
+      width: 44px;
+      flex-shrink: 0;
+      background: rgba(62, 39, 35, 0.85);
+      color: #FFF8E1;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 4px 3px;
+      border-radius: 7px;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .rainbow-wire-box {
+      flex: 1;
+      height: 28px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,255,255,0.22);
+      border-radius: 8px;
+      padding: 0 3px;
+    }
+
+    .rainbow-wire-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 4px;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, #E6C79C, #9E7B56);
+      z-index: 1;
+    }
+
+    .r-bead-group {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      z-index: 2;
+    }
+
+    .r-bead {
+      width: 21px;
+      height: 26px;
+      border-radius: 9px;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.35), inset 0 2px 3px rgba(255,255,255,0.45);
+      transition: transform 0.12s ease;
+    }
+
+    .r-bead:active { transform: scale(0.9); }
+
+    .r-bead.active-side {
+      box-shadow: 0 0 0 2px #FFFDE7, 0 3px 6px rgba(0,0,0,0.45);
+    }
+
+    .r-bead.inactive-side {
+      opacity: 0.58;
+    }
+
+    .r-count-tag {
+      width: 24px;
+      flex-shrink: 0;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: #3E2723;
+      background: rgba(255,255,255,0.75);
+      border-radius: 7px;
+      padding: 3px 0;
+    }
+
+    .trade-banner {
+      display: none;
+      background: linear-gradient(135deg, #FF6D00, #F4511E);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      animation: pulseGlow 1.2s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      from { box-shadow: 0 2px 8px rgba(255, 109, 0, 0.3); }
+      to { box-shadow: 0 4px 16px rgba(255, 109, 0, 0.7); }
+    }
+
+    /* 1:4 Soroban Frame */
+    .soroban-frame {
+      background: var(--wood-frame);
+      border-radius: 18px;
+      padding: 12px 10px 10px;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.6), 0 6px 16px rgba(38,28,21,0.22);
+      border: 4px solid #3E2723;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .soroban-frame.blind-mode .bead { opacity: 0.07; transform: scale(0.92); }
+    .soroban-frame.blind-mode.peek-active .bead { opacity: 1; }
+
+    .rod-labels {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .rod-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #FFE0B2;
+      line-height: 1.15;
+    }
+
+    .rod-label span {
+      display: block;
+      font-size: 9px;
+      color: #BCAAA4;
+      font-weight: 700;
+    }
+
+    .soroban-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      height: 256px;
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,248,240,0.08) 0%, rgba(0,0,0,0.2) 100%);
+      border-radius: 12px;
+    }
+
+    .reckoning-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 70px;
+      height: 14px;
+      background: linear-gradient(180deg, #FFF8E7 0%, #E6D5B8 55%, #BCAAA4 100%);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.55);
+      z-index: 4;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .beam-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3E2723;
+      margin: 0 auto;
+      opacity: 0;
+    }
+
+    .beam-dot.active { opacity: 0.9; }
+
+    .rod-col {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .rod-shaft {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(90deg, #8D6E63, #EFEBE9, #5D4037);
+      border-radius: 3px;
+      z-index: 1;
+    }
+
+    .bead {
+      position: absolute;
+      width: 86%;
+      max-width: 52px;
+      height: 30px;
+      border-radius: 15px / 13px;
+      z-index: 3;
+      transition: top 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.45), inset 0 2px 3px rgba(255,255,255,0.4);
+      cursor: pointer;
+    }
+
+    .bead.heaven { background: radial-gradient(circle at 35% 30%, #FF8A65, #F4511E 65%, #BF360C 100%); }
+    .bead.earth { background: radial-gradient(circle at 35% 30%, #FFD54F, #FFA000 65%, #E65100 100%); }
+    .bead.active { box-shadow: 0 0 0 3px #FFF59D, 0 5px 10px rgba(0, 0, 0, 0.45); }
+
+    .rod-digits {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .rod-digit {
+      font-size: 14px;
+      font-weight: 900;
+      color: #FFD54F;
+    }
+
+    .abacus-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .challenge-strip {
+      background: var(--gold-soft);
+      border: 2px solid #FFD54F;
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .challenge-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hint-banner {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #5D4037;
+      background: #FFF8E1;
+      padding: 7px 10px;
+      border-radius: 9px;
+      display: none;
+    }
+
+    /* Bead Ninja Reflex Arcade */
+    .reflex-prompt-box {
+      background: linear-gradient(135deg, #4A148C 0%, #6A1B9A 100%);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    .mini-rod-visual {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255,255,255,0.14);
+      padding: 7px 16px;
+      border-radius: 13px;
+      margin-bottom: 6px;
+      border: 1.5px solid rgba(255,255,255,0.25);
+    }
+
+    .mini-beads-row {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .mini-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.22);
+      border: 1.5px solid rgba(255,255,255,0.45);
+    }
+
+    .mini-dot.h-on { background: #FF7043; border-color: #FFF59D; }
+    .mini-dot.e-on { background: #FFD54F; border-color: #FFFDE7; }
+
+    .reflex-equation {
+      font-size: 36px;
+      font-weight: 900;
+      margin: 2px 0 5px;
+    }
+
+    .reflex-hint {
+      font-size: 13px;
+      color: #F3E5F5;
+      line-height: 1.4;
+    }
+
+    .reflex-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .reflex-opt-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 13px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .reflex-opt-btn.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .reflex-opt-btn.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+
+    /* Flash Rocket (Speed Anzan) */
+    .anzan-stage {
+      background: radial-gradient(circle at center, #263238 0%, #141B1F 100%);
+      color: #FFFFFF;
+      border-radius: 18px;
+      min-height: 195px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      position: relative;
+      border: 3px solid #37474F;
+    }
+
+    .anzan-counter {
+      position: absolute;
+      top: 11px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #B0BEC5;
+    }
+
+    .anzan-number {
+      font-size: 54px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 2px;
+      color: #FFD54F;
+    }
+
+    .anzan-number.flash-pop { transform: scale(1.08); }
+
+    .anzan-sub {
+      font-size: 13px;
+      color: #ECEFF1;
+      margin-top: 8px;
+      font-weight: 700;
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .field-group select, .answer-input, .text-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      outline: none;
+    }
+
+    .answer-input {
+      font-size: 22px;
+      text-align: center;
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .sequence-breakdown {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      max-height: 140px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* =========================================================
+       BELT EXAMS & CERTIFICATES
+       ========================================================= */
+    .belt-shelf {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .belt-slot {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+      opacity: 0.55;
+    }
+
+    .belt-slot.earned {
+      opacity: 1;
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      box-shadow: 0 2px 8px rgba(249, 168, 37, 0.22);
+    }
+
+    .belt-slot .b-icon { font-size: 22px; display: block; }
+    .belt-slot .b-name { font-size: 10.5px; font-weight: 900; display: block; margin-top: 2px; }
+    .belt-slot .b-status { font-size: 9.5px; font-weight: 800; color: var(--text-muted); }
+
+    .exam-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .exam-runner-box {
+      background: var(--surface);
+      border: 2.5px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .exam-q-box {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .exam-flash-stage {
+      background: #1C262B;
+      color: #FFD54F;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      font-size: 42px;
+      font-weight: 900;
+      margin: 8px 0;
+    }
+
+    .certificate-card {
+      background: linear-gradient(135deg, #FFFDF7 0%, #FFF3E0 100%);
+      border: 4px double #F9A825;
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Bottom Navigation Bar (5 Tabs) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border-top: 2px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 7px 4px calc(7px + var(--safe-bottom));
+      z-index: 40;
+      box-shadow: 0 -3px 14px rgba(0,0,0,0.06);
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 0;
+    }
+
+    .nav-pill {
+      width: 46px;
+      height: 28px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .nav-item.active { color: var(--primary-dark); }
+    .nav-item.active .nav-pill { background: var(--primary-soft); }
+
+    /* Celebration Toast */
+    .celebrate-pop {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.8);
+      background: #2E7D32;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 13.5px;
+      box-shadow: 0 8px 20px rgba(46, 125, 50, 0.35);
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .celebrate-pop.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 15, 12, 0.6);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 500px;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="celebrate-pop" id="celebrate-toast">⭐ Awesome! +10 Stars!</div>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand-wrap">
+        <div class="mascot-badge" aria-hidden="true">🐼</div>
+        <div>
+          <div class="brand-title">Zhuxinsuan Academy</div>
+          <div class="brand-sub">Theory · Practical · Belt Exams</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="star-pill" title="Stars Earned">⭐ <span id="xp-display">0</span></div>
+        <button class="icon-btn" id="sound-toggle" title="Toggle Sound">🔊</button>
+        <button class="icon-btn" id="install-help-btn" title="Install on Phone">📲</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- =========================================================
+           TAB 1: LEARN (THEORY LIBRARY + 14-DAY PRACTICAL QUEST)
+           ========================================================= -->
+      <section class="tab-pane active" id="tab-plan">
+        <div class="hero-banner">
+          <div class="hero-top">
+            <div>
+              <h2>Train Your Brain & Wooden Abacus!</h2>
+              <p>Learn the <strong>Theory</strong>, practice on your <strong>Rainbow 10×10 Abacus</strong>, and pass <strong>Belt Exams</strong>!</p>
+            </div>
+            <span class="badge badge-gold" id="rank-badge">🐣 White Belt</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="bootcamp-progress"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="days-completed-text">0 / 14 Quest Days Done</span>
+            <span id="progress-pct-text">0%</span>
+          </div>
+        </div>
+
+        <!-- Age Selector -->
+        <div class="age-bar" id="age-selector">
+          <button class="age-btn active" data-age="7-8">
+            <span class="age-emoji">🐣</span>
+            <span class="age-label">Ages 7–8</span>
+            <span class="age-sub">1–2 Digits · Cozy</span>
+          </button>
+          <button class="age-btn" data-age="9-10">
+            <span class="age-emoji">🦊</span>
+            <span class="age-label">Ages 9–10</span>
+            <span class="age-sub">2–3 Digits · Fast</span>
+          </button>
+          <button class="age-btn" data-age="11">
+            <span class="age-emoji">🐯</span>
+            <span class="age-label">Age 11+</span>
+            <span class="age-sub">3 Digits · Ninja</span>
+          </button>
+        </div>
+
+        <!-- Toggle: 14-Day Practical Quest vs Illustrated Theory Guide -->
+        <div class="segmented-bar" id="learn-sub-switch">
+          <button class="seg-btn active" data-sub="quest">🗺️ 14-Day Practical Quest</button>
+          <button class="seg-btn" data-sub="theory">📚 Theory & Abacus Guide</button>
+        </div>
+
+        <!-- SUB-VIEW A: 14-DAY PRACTICAL QUEST -->
+        <div id="sub-quest-view" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="phase-filter" id="phase-filter">
+            <button class="chip active" data-phase="all">All 14 Days</button>
+            <button class="chip" data-phase="1">Days 1–4: Rainbow Beads</button>
+            <button class="chip" data-phase="2">Days 5–9: Mind-Eye</button>
+            <button class="chip" data-phase="3">Days 10–14: Super Speed</button>
+          </div>
+          <div id="curriculum-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+
+        <!-- SUB-VIEW B: ILLUSTRATED THEORY LIBRARY -->
+        <div id="sub-theory-view" style="display:none; flex-direction:column; gap:10px;">
+          <div class="theory-card">
+            <div class="theory-tag-row">
+              <span class="badge badge-orange">Theory 1 · Your Physical Toy</span>
+              <span class="badge badge-teal">Rainbow 10×10</span>
+            </div>
+            <h3 class="card-title">How Your 10-Row Rainbow Abacus Works</h3>
+            <p class="kid-text">
+              Your wooden abacus has <strong>10 horizontal rows</strong> with <strong>10 beads on every row</strong>! Stand it upright and push all beads to the <strong>Right</strong> to start at <strong>0</strong>. Slide beads to the <strong>Left</strong> to count!
+            </p>
+            <div class="color-legend-grid">
+              <div class="legend-pill" style="background:#E53935;">Row 1 & 6<br/>10K / 1B</div>
+              <div class="legend-pill" style="background:#FBC02D; color:#261C15;">Row 2 & 7<br/>1,000s</div>
+              <div class="legend-pill" style="background:#1E88E5;">Row 3 & 8<br/>100s</div>
+              <div class="legend-pill" style="background:#43A047;">Row 4 & 9<br/>10s</div>
+              <div class="legend-pill" style="background:#FB8C00;">Row 5 & 10<br/>1s (Ones)</div>
+            </div>
+            <div class="quick-quiz-box" id="tq-1">
+              <strong>🧠 Quick Check:</strong> On your Rainbow Abacus, the bottom <strong>Orange</strong> row is Ones (1s). What is the <strong>Green</strong> row right above it?
+              <div class="mini-choice-row">
+                <button class="btn btn-tonal btn-sm" onclick="checkTheoryQ('tq-1', false, this)">Hundreds (100s)</button>
+                <button class="btn btn-tonal btn-sm" onclick="checkTheoryQ('tq-1', true, this)">Tens (10s)</button>
+                <button class="btn btn-tonal btn-sm" onclick="checkTheoryQ('tq-1', false, this)">Fives (5s)</button>
+              </div>
+              <div class="tq-msg" style="margin-top:6px; font-weight:800;"></div>
+            </div>
+          </div>
+
+          <div class="theory-card">
+            <div class="theory-tag-row">
+              <span class="badge badge-purple">Theory 2 · The 10-Trade Rule</span>
+              <span class="badge badge-gold">Carrying</span>
+            </div>
+            <h3 class="card-title">Why 10 Beads Trade for 1 Bead Above</h3>
+            <p class="kid-text">
+              Whenever all <strong>10 beads</strong> on a row slide to the left, that row is full! You slide all 10 beads back to the right (<code>0</code>) and slide <strong>1 bead to the left on the row above</strong>. For example: <code>7 + 5</code> on the Ones row fills 10 beads and leaves 2 extra → <strong>1 Ten + 2 Ones = 12</strong>!
+            </p>
+            <div class="quick-quiz-box" id="tq-2">
+              <strong>🧠 Quick Check:</strong> You have <strong>8</strong> Orange beads on the left and add <strong>+6</strong> more. After trading 10 for 1 Green bead above, how many Orange beads stay on the left?
+              <div class="mini-choice-row">
+                <button class="btn btn-tonal btn-sm" onclick="checkTheoryQ('tq-2', false, this)">2 Orange beads</button>
+                <button class="btn btn-tonal btn-sm" onclick="checkTheoryQ('tq-2', true, this)">4 Orange beads (14)</button>
+                <button class="btn btn-tonal btn-sm" onclick="checkTheoryQ('tq-2', false, this)">6 Orange beads</button>
+              </div>
+              <div class="tq-msg" style="margin-top:6px; font-weight:800;"></div>
+            </div>
+          </div>
+
+          <div class="theory-card">
+            <div class="theory-tag-row">
+              <span class="badge badge-blue">Theory 3 · Speed Secret</span>
+              <span class="badge badge-green">Left → Right</span>
+            </div>
+            <h3 class="card-title">Why Abacus Masters Add Left-to-Right</h3>
+            <p class="kid-text">
+              In school, you add Ones first, then Tens, then Hundreds. That forces you to wait until someone finishes speaking the whole number! Abacus masters add <strong>Hundreds → Tens → Ones</strong> immediately as each digit is spoken, updating a mental snapshot of beads in real time.
+            </p>
+            <div class="quick-quiz-box" id="tq-3">
+              <strong>🧠 Quick Check:</strong> To add <code>+342</code> on an abacus, which rod do you move <strong>FIRST</strong>?
+              <div class="mini-choice-row">
+                <button class="btn btn-tonal btn-sm" onclick="checkTheoryQ('tq-3', true, this)">Hundreds (+300)</button>
+                <button class="btn btn-tonal btn-sm" onclick="checkTheoryQ('tq-3', false, this)">Ones (+2)</button>
+                <button class="btn btn-tonal btn-sm" onclick="checkTheoryQ('tq-3', false, this)">Tens (+40)</button>
+              </div>
+              <div class="tq-msg" style="margin-top:6px; font-weight:800;"></div>
+            </div>
+          </div>
+
+          <div class="theory-card">
+            <div class="theory-tag-row">
+              <span class="badge badge-orange">Theory 4 · Rainbow vs. Speed Soroban</span>
+              <span class="badge badge-purple">Bridge</span>
+            </div>
+            <h3 class="card-title">How Your Rainbow Abacus Connects to the Video</h3>
+            <p class="kid-text">
+              1. <strong>Rainbow 10×10 Abacus (Your Wooden Toy):</strong> Uses 10 beads per row—best for learning place value, 10-trading, and grouping <code>5 + 5</code> beads with your eyes.<br/>
+              2. <strong>1:4 Speed Soroban (From the Video):</strong> Compresses those 10 beads into just <strong>1 top bead (=5) + 4 bottom beads (=1 each)</strong> so your fingers only travel a tiny distance at 0.85s speed!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 2: DUAL ABACUS LAB (RAINBOW 10x10 + 1:4 SOROBAN)
+           ========================================================= -->
+      <section class="tab-pane" id="tab-abacus">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🧮 Interactive Dual Abacus</h3>
+            <span class="badge badge-orange" id="abacus-type-badge">Rainbow 10×10</span>
+          </div>
+
+          <!-- Switch between Physical Rainbow Twin and Speed Soroban -->
+          <div class="segmented-bar" id="abacus-model-switch" style="margin-bottom:10px;">
+            <button class="seg-btn active" data-model="rainbow">🌈 My Rainbow 10×10</button>
+            <button class="seg-btn" data-model="soroban">⚡ Speed Soroban 1:4</button>
+          </div>
+
+          <div class="abacus-readout-bar">
+            <div>
+              <div class="readout-label">Total Value on Beads</div>
+              <div class="readout-value" id="abacus-total">0</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="readout-label" id="abacus-rule-title">Rainbow Rule</div>
+              <div style="font-size:11.5px; color:#FFF59D; font-weight:800;" id="abacus-rule-sub">Left = Active · Right = 0</div>
+            </div>
+          </div>
+
+          <!-- VIEW 1: RAINBOW 10x10 PHYSICAL TWIN -->
+          <div id="rainbow-lab-wrap">
+            <div class="rainbow-frame" id="rainbow-frame"></div>
+            <div class="trade-banner" id="trade-banner">
+              <span id="trade-banner-text">✨ Row has 10 beads! Trade 10 for +1 above!</span>
+              <button class="btn btn-sm" style="background:#FFFDE7; color:#E65100;" id="btn-do-trade">Trade 10 → +1</button>
+            </div>
+          </div>
+
+          <!-- VIEW 2: 1:4 SPEED SOROBAN -->
+          <div id="soroban-lab-wrap" style="display:none;">
+            <div class="soroban-frame" id="soroban-frame">
+              <div class="rod-labels">
+                <div class="rod-label">100K<span>100 Thous</span></div>
+                <div class="rod-label">10K<span>10 Thous</span></div>
+                <div class="rod-label">1K<span>Thousands</span></div>
+                <div class="rod-label">100<span>Hundreds</span></div>
+                <div class="rod-label">10<span>Tens</span></div>
+                <div class="rod-label">1<span>Ones</span></div>
+              </div>
+              <div class="soroban-grid" id="soroban-grid">
+                <div class="reckoning-bar">
+                  <div class="beam-dot"></div>
+                  <div class="beam-dot"></div>
+                  <div class="beam-dot active"></div>
+                  <div class="beam-dot"></div>
+                  <div class="beam-dot"></div>
+                  <div class="beam-dot active"></div>
+                </div>
+              </div>
+              <div class="rod-digits" id="rod-digits">
+                <div class="rod-digit">0</div>
+                <div class="rod-digit">0</div>
+                <div class="rod-digit">0</div>
+                <div class="rod-digit">0</div>
+                <div class="rod-digit">0</div>
+                <div class="rod-digit">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="abacus-controls">
+            <button class="btn btn-tonal btn-sm" id="btn-clear-abacus">🧹 Clear (0)</button>
+            <button class="btn btn-tonal btn-sm" id="btn-blind-toggle">🙈 Mind-Eye</button>
+            <button class="btn btn-tonal btn-sm" id="btn-peek-abacus">👀 Peek 1s</button>
+          </div>
+
+          <!-- Target Game -->
+          <div class="challenge-strip">
+            <div class="challenge-top">
+              <div>
+                <div style="font-size:11px; font-weight:900; color:#B26A00; text-transform:uppercase;">🎯 Practical Target Challenge</div>
+                <div style="font-size:16px; font-weight:900;" id="lab-target-text">Make: 47</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-tonal btn-sm" id="btn-target-hint">💡 Hint</button>
+                <button class="btn btn-primary btn-sm" id="btn-new-target">New 🎯</button>
+              </div>
+            </div>
+            <div class="hint-banner" id="lab-hint-banner"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 3: BEAD NINJA REFLEXES
+           ========================================================= -->
+      <section class="tab-pane" id="tab-reflex">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">⚡ Bead Ninja Reflexes</h3>
+            <span class="badge badge-green">Best Streak: <span id="reflex-best">0</span> 🔥</span>
+          </div>
+
+          <div class="phase-filter" id="reflex-mode-filter" style="margin-bottom:10px;">
+            <button class="chip active" data-rmode="all">All Moves</button>
+            <button class="chip" data-rmode="rainbow">🌈 Rainbow 10-Trade</button>
+            <button class="chip" data-rmode="small">5-Friends</button>
+            <button class="chip" data-rmode="big">10-Friends</button>
+            <button class="chip" data-rmode="combo">Super Combo</button>
+          </div>
+
+          <div class="reflex-prompt-box">
+            <div class="mini-rod-visual" id="mini-rod-visual"></div>
+            <div class="reflex-equation" id="reflex-question">4 + 3</div>
+            <div class="reflex-hint" id="reflex-hint">Pick the exact bead move!</div>
+          </div>
+
+          <div class="reflex-options" id="reflex-options"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:14px; font-weight:800;">
+            <span>Streak: <strong id="reflex-streak" style="color:var(--primary);">0</strong> 🔥</span>
+            <button class="btn btn-tonal btn-sm" id="btn-show-formula">🐼 Panda Hint</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 4: FLASH ROCKET (SPEED ANZAN)
+           ========================================================= -->
+      <section class="tab-pane" id="tab-anzan">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🚀 Flash Rocket Challenge</h3>
+            <span class="badge badge-purple" id="anzan-preset-label">Ages 7–8 Starter</span>
+          </div>
+
+          <div class="preset-row" id="anzan-presets" style="margin-bottom:10px;">
+            <button class="chip active" data-preset="age7">🐣 Ages 7–8 (5×1d)</button>
+            <button class="chip" data-preset="age9">🦊 Ages 9–10 (6×2d)</button>
+            <button class="chip" data-preset="age11">🐯 Age 11 (8×3d)</button>
+            <button class="chip" data-preset="video">🏆 Video Boss (20×3d)</button>
+          </div>
+
+          <div class="anzan-stage">
+            <div class="anzan-counter">
+              <span id="anzan-step-counter">Ready · 5 Numbers</span>
+              <span id="anzan-speed-badge">1.80s / num</span>
+            </div>
+            <div class="anzan-number" id="anzan-display">READY</div>
+            <div class="anzan-sub" id="anzan-sub">Use your physical Rainbow Abacus OR your Mind-Eye!</div>
+          </div>
+
+          <div id="anzan-answer-box" style="display:none; margin-top:12px; flex-direction:column; gap:8px;">
+            <label style="font-size:13px; font-weight:900; color:var(--text); text-transform:uppercase;">What total did you get?</label>
+            <div style="display:flex; gap:8px;">
+              <input type="number" inputmode="numeric" class="answer-input" id="anzan-user-input" placeholder="Type total..." />
+              <button class="btn btn-green" id="btn-check-anzan">Check! ✨</button>
+            </div>
+          </div>
+
+          <div id="anzan-result-box" style="display:none; margin-top:12px; flex-direction:column; gap:8px;">
+            <div id="anzan-result-banner" style="padding:12px; border-radius:14px; font-weight:800; font-size:14px;"></div>
+            <div class="sequence-breakdown" id="anzan-breakdown"></div>
+          </div>
+
+          <div class="control-grid" style="margin-top:12px;">
+            <div class="field-group">
+              <label for="cfg-digits">Number Size</label>
+              <select id="cfg-digits">
+                <option value="1" selected>1-Digit (1 to 9)</option>
+                <option value="2">2-Digit (10 to 99)</option>
+                <option value="3">3-Digit (100 to 999)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="cfg-count">How Many Numbers</label>
+              <select id="cfg-count">
+                <option value="5" selected>5 Numbers</option>
+                <option value="6">6 Numbers</option>
+                <option value="8">8 Numbers</option>
+                <option value="12">12 Numbers</option>
+                <option value="20">20 Numbers (Video)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="cfg-speed">Rocket Speed</label>
+              <select id="cfg-speed">
+                <option value="2500">2.5s (Physical Toy Pace)</option>
+                <option value="1800" selected>1.8s (Starter)</option>
+                <option value="1400">1.4s (Explorer)</option>
+                <option value="1100">1.1s (Ninja)</option>
+                <option value="850">0.85s (Video Boss!)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="cfg-voice">Read Numbers Aloud</label>
+              <select id="cfg-voice">
+                <option value="on" selected>🗣️ Voice + Flash</option>
+                <option value="off">👀 Flash Only</option>
+                <option value="blind">🎧 Eyes Closed (Audio)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <button class="btn btn-primary btn-block" id="btn-start-anzan">🚀 Launch Rocket!</button>
+            <button class="btn btn-tonal" id="btn-stop-anzan" style="display:none;">■ Stop</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 5: BELT EXAMS & CERTIFICATES
+           ========================================================= -->
+      <section class="tab-pane" id="tab-exams">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🎓 Official Belt Trophy Case</h3>
+            <span class="badge badge-gold"><span id="belts-count">0</span> / 4 Belts</span>
+          </div>
+          <p class="kid-text">Pass each exam (<strong>80% or higher</strong>) combining <strong>Theory Questions</strong> and <strong>Practical Speed Math</strong> to earn your Belt & Certificate!</p>
+          <div class="belt-shelf" id="belt-shelf"></div>
+        </div>
+
+        <!-- Active Exam Runner (Hidden until an exam starts) -->
+        <div class="exam-runner-box" id="exam-runner-box">
+          <div class="card-header" style="margin-bottom:0;">
+            <span class="badge badge-purple" id="exam-runner-title">Yellow Belt Exam</span>
+            <span class="badge badge-orange" id="exam-q-counter">Question 1 / 5</span>
+          </div>
+          <div id="exam-stage-area"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <button class="btn btn-tonal btn-sm" id="btn-quit-exam">✕ Exit Exam</button>
+            <span style="font-size:12.5px; font-weight:800; color:var(--text-muted);" id="exam-score-live">Score: 0</span>
+          </div>
+        </div>
+
+        <!-- Exam Result & Certificate Box -->
+        <div id="exam-result-area" style="display:none; flex-direction:column; gap:10px;"></div>
+
+        <!-- Exam List -->
+        <div id="exam-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation (5 Tabs) -->
+    <nav class="bottom-nav" aria-label="Main Tabs">
+      <button class="nav-item active" data-tab="tab-plan">
+        <div class="nav-pill">🗺️</div>
+        <span>Learn</span>
+      </button>
+      <button class="nav-item" data-tab="tab-abacus">
+        <div class="nav-pill">🧮</div>
+        <span>Abacus</span>
+      </button>
+      <button class="nav-item" data-tab="tab-reflex">
+        <div class="nav-pill">⚡</div>
+        <span>Ninja</span>
+      </button>
+      <button class="nav-item" data-tab="tab-anzan">
+        <div class="nav-pill">🚀</div>
+        <span>Rocket</span>
+      </button>
+      <button class="nav-item" data-tab="tab-exams">
+        <div class="nav-pill">🎓</div>
+        <span>Exams</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Install / Share Modal -->
+  <div class="modal-backdrop" id="install-modal">
+    <div class="modal-sheet">
+      <div class="card-header">
+        <h3 class="card-title">📲 Install on Phone & Share</h3>
+        <button class="btn btn-tonal btn-sm" id="close-modal-btn">✕</button>
+      </div>
+      <p class="kid-text">Host this <code>index.html</code> file for free on <strong>Netlify Drop</strong> or <strong>Tiiny Host</strong>, then open the link on your nephews' phones:</p>
+      <ul style="font-size:13.5px; line-height:1.6; padding-left:20px; margin:10px 0 14px;">
+        <li><strong>Android (Chrome):</strong> Tap <strong>⋮</strong> → <strong>Add to Home screen</strong>.</li>
+        <li><strong>iPhone (Safari):</strong> Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.</li>
+      </ul>
+      <button class="btn btn-primary btn-block" id="modal-done-btn">Got It! 🐼</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'zhuxinsuan_academy_v2';
+      let state = {
+        xp: 0,
+        completedDays: [],
+        reflexBest: 0,
+        sound: true,
+        ageGroup: '7-8',
+        abacusModel: 'rainbow',
+        passedExams: {}, // { yellow: 100, green: 80 ... }
+        studentName: ''
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) state = Object.assign(state, JSON.parse(raw));
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      loadState();
+
+      // Manifest
+      try {
+        const manifestObj = {
+          name: "Zhuxinsuan Kids Academy",
+          short_name: "Abacus Quest",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#FFF9F2",
+          theme_color: "#FF6D00"
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+        document.getElementById('dynamic-manifest').href = URL.createObjectURL(blob);
+      } catch (e) {}
+
+      // Toast
+      const celebrateToast = document.getElementById('celebrate-toast');
+      let toastTimer = null;
+      function showCelebration(msg) {
+        celebrateToast.textContent = msg;
+        celebrateToast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => celebrateToast.classList.remove('show'), 1700);
+      }
+
+      // Sound Engine
+      let audioCtx = null;
+      function playWoodClick(pitch = 540, duration = 0.045) {
+        if (!state.sound) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(pitch, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + duration);
+          gain.gain.setValueAtTime(0.26, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      function playVictorySound() {
+        if (!state.sound) return;
+        playWoodClick(587, 0.07);
+        setTimeout(() => playWoodClick(784, 0.08), 75);
+        setTimeout(() => playWoodClick(1046, 0.14), 150);
+      }
+
+      // Header & Progress
+      function addStars(pts, msg) {
+        state.xp += pts;
+        saveState();
+        updateHeaderStats();
+        if (msg) showCelebration(msg);
+      }
+
+      function updateHeaderStats() {
+        document.getElementById('xp-display').textContent = state.xp;
+        document.getElementById('sound-toggle').textContent = state.sound ? '🔊' : '🔇';
+        const doneCount = state.completedDays.length;
+        const pct = Math.round((doneCount / 14) * 100);
+        document.getElementById('bootcamp-progress').style.width = pct + '%';
+        document.getElementById('days-completed-text').textContent = `${doneCount} / 14 Quest Days Done`;
+        document.getElementById('progress-pct-text').textContent = `${pct}%`;
+
+        const rankBadge = document.getElementById('rank-badge');
+        if (state.passedExams.black) rankBadge.textContent = '👑 Dragon Master';
+        else if (state.passedExams.blue) rankBadge.textContent = '🔵 Blue Belt';
+        else if (state.passedExams.green) rankBadge.textContent = '🟢 Green Belt';
+        else if (state.passedExams.yellow) rankBadge.textContent = '🟡 Yellow Belt';
+        else rankBadge.textContent = '🐣 White Belt';
+      }
+
+      document.getElementById('sound-toggle').addEventListener('click', () => {
+        state.sound = !state.sound;
+        saveState();
+        updateHeaderStats();
+        if (state.sound) playWoodClick(620);
+      });
+
+      const installModal = document.getElementById('install-modal');
+      document.getElementById('install-help-btn').addEventListener('click', () => installModal.classList.add('open'));
+      document.getElementById('close-modal-btn').addEventListener('click', () => installModal.classList.remove('open'));
+      document.getElementById('modal-done-btn').addEventListener('click', () => installModal.classList.remove('open'));
+
+      // Navigation
+      const navItems = document.querySelectorAll('.nav-item');
+      const tabPanes = document.querySelectorAll('.tab-pane');
+
+      function switchTab(tabId) {
+        navItems.forEach(n => n.classList.toggle('active', n.dataset.tab === tabId));
+        tabPanes.forEach(p => p.classList.toggle('active', p.id === tabId));
+        playWoodClick(460, 0.03);
+      }
+
+      navItems.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+      // Learn Sub-switch (Quest vs Theory)
+      document.getElementById('learn-sub-switch').addEventListener('click', (e) => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        document.querySelectorAll('#learn-sub-switch .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const sub = btn.dataset.sub;
+        document.getElementById('sub-quest-view').style.display = sub === 'quest' ? 'flex' : 'none';
+        document.getElementById('sub-theory-view').style.display = sub === 'theory' ? 'flex' : 'none';
+        playWoodClick(520, 0.03);
+      });
+
+      // Global Quick Theory Check handler
+      window.checkTheoryQ = function (boxId, isCorrect, btnEl) {
+        const box = document.getElementById(boxId);
+        const msgEl = box.querySelector('.tq-msg');
+        if (isCorrect) {
+          btnEl.style.background = 'var(--green-soft)';
+          btnEl.style.borderColor = 'var(--green)';
+          btnEl.style.color = 'var(--green)';
+          msgEl.style.color = 'var(--green)';
+          msgEl.textContent = '✅ Spot on! +10 Stars!';
+          addStars(10, '🧠 Theory Mastered! +10 Stars!');
+          playVictorySound();
+        } else {
+          btnEl.style.background = 'var(--red-soft)';
+          btnEl.style.borderColor = 'var(--red)';
+          btnEl.style.color = 'var(--red)';
+          msgEl.style.color = 'var(--red)';
+          msgEl.textContent = '❌ Not quite—re-read the theory box above and try again!';
+          playWoodClick(220, 0.1);
+        }
+      };
+
+      // Age Group Tuning
+      function applyAgeGroup(age) {
+        state.ageGroup = age;
+        saveState();
+        document.querySelectorAll('.age-btn').forEach(b => b.classList.toggle('active', b.dataset.age === age));
+        if (age === '7-8') applyAnzanPreset('age7');
+        else if (age === '9-10') applyAnzanPreset('age9');
+        else applyAnzanPreset('age11');
+        pickNewTarget();
+      }
+
+      document.getElementById('age-selector').addEventListener('click', (e) => {
+        const btn = e.target.closest('.age-btn');
+        if (!btn) return;
+        playWoodClick(560, 0.04);
+        applyAgeGroup(btn.dataset.age);
+      });
+
+      // ---------- 14-DAY THEORY + PRACTICAL QUEST ----------
+      const CURRICULUM = [
+        {
+          day: 1, phase: 1, title: "Rainbow Abacus Setup & Place Value",
+          goal: "Learn the color rows on your wooden abacus: Orange=1s, Green=10s, Blue=100s!",
+          theory: "<strong>Theory:</strong> Push all beads to the <strong>Right</strong> for 0. Slide beads to the <strong>Left</strong> to count. Bottom Orange row = 1s, Green = 10s, Blue = 100s, Yellow = 1,000s.",
+          woodTask: "<strong>🪵 Wooden Abacus Practical:</strong> On your real wooden abacus, build <strong>47</strong> (4 Green beads left, 7 Orange beads left) and <strong>325</strong> (3 Blue, 2 Green, 5 Orange).",
+          appTask: "Match 5 targets in <strong>🌈 My Rainbow 10×10</strong> mode on the Abacus tab.",
+          actionTab: "tab-abacus", model: "rainbow"
+        },
+        {
+          day: 2, phase: 1, title: "The 10-Trade Rule (Physical Carrying!)",
+          goal: "Trade 10 beads on one row for 1 bead on the row above.",
+          theory: "<strong>Theory:</strong> Each wire holds 10 beads. When a row fills all 10 beads on the left, slide all 10 back to the right and push <strong>+1 bead left on the row above</strong>!",
+          woodTask: "<strong>🪵 Wooden Abacus Practical:</strong> Slide 8 Orange beads left. Add +5: slide 2 Orange beads to reach 10, trade all 10 back to the right, push 1 Green bead left, and slide 3 Orange beads left (= 13)!",
+          appTask: "Practice <strong>🌈 Rainbow 10-Trade</strong> in the Ninja tab!",
+          actionTab: "tab-reflex", reflexMode: "rainbow"
+        },
+        {
+          day: 3, phase: 1, title: "5-5 Chunking (No One-by-One Counting!)",
+          goal: "Slide groups of 5 beads in a single finger push.",
+          theory: "<strong>Theory:</strong> Fast abacus brains never count 1-2-3-4-5-6-7. They see <strong>7</strong> as <em>5 beads + 2 beads</em> in one glance!",
+          woodTask: "<strong>🪵 Wooden Abacus Practical:</strong> Slide 5 Orange beads together in one sweep, then add 3 more to make 8 instantly.",
+          appTask: "Switch to <strong>⚡ Speed Soroban 1:4</strong> on the Abacus tab to see how 1 top bead replaces 5 bottom beads!",
+          actionTab: "tab-abacus", model: "soroban"
+        },
+        {
+          day: 4, phase: 1, title: "5-Friends & 10-Friends + 🟡 Yellow Belt Exam!",
+          goal: "Master complement pairs and pass your first Belt Exam!",
+          theory: "<strong>Theory:</strong> 5-Friends make 5 (<code>+3 = +5 −2</code>). 10-Friends make 10 (<code>+9 = −1 +10</code>).",
+          woodTask: "<strong>🪵 Wooden Abacus Practical:</strong> Add <code>9 + 8 + 7 + 6 = 30</code> on your wooden abacus using 10-trades.",
+          appTask: "Take the <strong>🟡 Yellow Belt Exam</strong> in the Exams tab!",
+          actionTab: "tab-exams"
+        },
+        {
+          day: 5, phase: 2, title: "Left-to-Right 2-Digit Addition",
+          goal: "Add Tens FIRST, then Ones—just like reading!",
+          theory: "<strong>Theory:</strong> For <code>34 + 48</code>, slide <strong>+4 Green (Tens)</strong> FIRST, then add <strong>+8 Orange (Ones)</strong> with a 10-trade → 82!",
+          woodTask: "<strong>🪵 Wooden Abacus Practical:</strong> Solve <code>25 + 37 + 19 = 81</code> left-to-right on your wooden frame.",
+          appTask: "Complete a 2-digit Flash Rocket run!",
+          actionTab: "tab-anzan", preset: "age9"
+        },
+        {
+          day: 6, phase: 2, title: "Mind-Eye Mode (Invisible Beads!)",
+          goal: "Hold a mental picture of beads without looking.",
+          theory: "<strong>Theory:</strong> Your brain's visual sketchpad remembers bead shapes better than spoken number words.",
+          woodTask: "<strong>🪵 Wooden Abacus Practical:</strong> Set <strong>64</strong> on your wooden abacus, close your eyes for 10 seconds, and picture the 6 Green and 4 Orange beads glowing!",
+          appTask: "Turn on <strong>🙈 Mind-Eye</strong> in the Abacus tab and solve 3 targets.",
+          actionTab: "tab-abacus", model: "rainbow"
+        },
+        {
+          day: 7, phase: 2, title: "Double Domino Carry (99 → 100)",
+          goal: "Clear two full rows cleanly into the Blue Hundreds row.",
+          theory: "<strong>Theory:</strong> Adding +1 to <code>99</code> fills the Ones row (10 → trades to Tens), which fills the Tens row (10 → trades to 1 Blue Hundreds bead = 100)!",
+          woodTask: "<strong>🪵 Wooden Abacus Practical:</strong> Set 99 (9 Green, 9 Orange) and add +4 → 103!",
+          appTask: "Score a 10-streak in Bead Ninja!",
+          actionTab: "tab-reflex", reflexMode: "all"
+        },
+        {
+          day: 8, phase: 2, title: "3-Column Vision + 🟢 Green Belt Exam!",
+          goal: "See Blue (100s), Green (10s), and Orange (1s) together!",
+          theory: "<strong>Theory:</strong> Widen your focus so you see all 3 rows as one picture (e.g., <code>2 – 4 – 6</code>).",
+          woodTask: "<strong>🪵 Wooden Abacus Practical:</strong> Build five random 3-digit numbers using Blue, Green, and Orange rows.",
+          appTask: "Take the <strong>🟢 Green Belt Exam</strong> in the Exams tab!",
+          actionTab: "tab-exams"
+        },
+        {
+          day: 9, phase: 2, title: "3-Beat Ninja Rhythm (Hundreds → Tens → Ones)",
+          goal: "Execute 3-digit additions in 3 smooth beats.",
+          theory: "<strong>Theory:</strong> Whisper the beats as you move: <em>'Plus 500... Plus 80... Plus 2!'</em>",
+          woodTask: "<strong>🪵 Wooden Abacus Practical:</strong> Add the video's first two numbers: <code>467 + 582 = 1,049</code> (1 Yellow, 0 Blue, 4 Green, 9 Orange).",
+          appTask: "Run an 8-number 3-digit Flash Rocket mission!",
+          actionTab: "tab-anzan", preset: "age11"
+        },
+        {
+          day: 10, phase: 3, title: "Crossing 1,000 into the Yellow Row!",
+          goal: "Keep 4 rows accurate when totals pass 1,000.",
+          theory: "<strong>Theory:</strong> Whenever Blue (100s) reaches 10, trade for 1 bead on the <strong>Yellow (1,000s)</strong> row!",
+          woodTask: "<strong>🪵 Wooden Abacus Practical:</strong> Add <code>650 + 480 = 1,130</code> on your wooden frame.",
+          appTask: "Complete a 3-digit Flash Rocket set at 1.1s speed.",
+          actionTab: "tab-anzan", preset: "age11"
+        },
+        {
+          day: 11, phase: 3, title: "Listening Mode + 🔵 Blue Belt Exam!",
+          goal: "Turn spoken numbers straight into bead moves with eyes closed.",
+          theory: "<strong>Theory (Tingsuan):</strong> Listening calculation trains your ears to trigger finger movements directly.",
+          woodTask: "<strong>🪵 Wooden Abacus Practical:</strong> Have a parent or sibling read 5 numbers aloud while you slide beads without looking at a screen.",
+          appTask: "Pass the <strong>🔵 Blue Belt Exam</strong> in the Exams tab!",
+          actionTab: "tab-exams"
+        },
+        {
+          day: 12, phase: 3, title: "Air-Abacus Finger Wiggles (Kongbo)",
+          goal: "Move from physical beads to tiny mid-air finger movements.",
+          theory: "<strong>Theory:</strong> Small 2mm finger twitches in mid-air anchor your mental abacus without slowing you down.",
+          woodTask: "<strong>🪵 Wooden Abacus Practical:</strong> Place your wooden abacus on the table in front of you and mimic sliding beads 2 inches above the wires!",
+          appTask: "Run Flash Rocket at 1.1s speed using Air-Abacus fingers.",
+          actionTab: "tab-anzan", preset: "age11"
+        },
+        {
+          day: 13, phase: 3, title: "The Video Boy's Arm-Fold Technique",
+          goal: "Prime with fingers for 7 numbers, then fold your arms!",
+          theory: "<strong>Theory:</strong> Folding your arms removes physical hand speed limits so your visual imagination runs at full speed.",
+          woodTask: "<strong>🪵 Wooden Abacus Practical:</strong> Do 5 numbers touching the beads, then fold your arms for the next 5 numbers!",
+          appTask: "Practice arm-folding in the Video Boss preset.",
+          actionTab: "tab-anzan", preset: "video"
+        },
+        {
+          day: 14, phase: 3, title: "👑 Final Boss: Dragon Master Black Belt Exam!",
+          goal: "Prove your Theory + Practical mastery and earn your Certificate!",
+          theory: "<strong>Theory:</strong> Combine everything you learned—Rainbow 10-trading, Left-to-Right beats, and Mind-Eye focus!",
+          woodTask: "<strong>🪵 Wooden Abacus Practical:</strong> Show your family how fast you can add five 3-digit numbers on your wooden rainbow abacus!",
+          appTask: "Take the <strong>👑 Dragon Master Black Belt Exam</strong> & print/screenshot your Certificate!",
+          actionTab: "tab-exams"
+        }
+      ];
+
+      let activePhase = 'all';
+      const curriculumList = document.getElementById('curriculum-list');
+
+      function renderCurriculum() {
+        curriculumList.innerHTML = '';
+        CURRICULUM.filter(item => activePhase === 'all' || String(item.phase) === activePhase)
+          .forEach(item => {
+            const isDone = state.completedDays.includes(item.day);
+            const card = document.createElement('div');
+            card.className = 'day-card' + (isDone ? ' completed' : '');
+            card.innerHTML = `
+              <div class="day-head">
+                <div class="day-num-box">
+                  <span>Day</span>
+                  <span>${item.day}</span>
+                </div>
+                <div class="day-info">
+                  <div class="day-title">${item.title}</div>
+                  <div class="day-goal">${item.goal}</div>
+                </div>
+                <span class="badge ${isDone ? 'badge-green' : 'badge-orange'}">${isDone ? '⭐ Done' : 'Open'}</span>
+              </div>
+              <div class="day-body">
+                <div class="track-box track-theory">📚 ${item.theory}</div>
+                <div class="track-box track-wood">${item.woodTask}</div>
+                <div class="track-box track-app">📱 <strong>App Practice:</strong> ${item.appTask}</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn btn-primary btn-sm launch-btn">🚀 Open Tool</button>
+                  <button class="btn ${isDone ? 'btn-tonal' : 'btn-green'} btn-sm complete-btn">
+                    ${isDone ? 'Undo' : '⭐ Mark Done (+50 Stars)'}
+                  </button>
+                </div>
+              </div>
+            `;
+
+            card.querySelector('.day-head').addEventListener('click', () => {
+              card.classList.toggle('open');
+              playWoodClick(500, 0.03);
+            });
+
+            card.querySelector('.launch-btn').addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (item.model) setAbacusModel(item.model);
+              if (item.reflexMode) setReflexMode(item.reflexMode);
+              if (item.preset) applyAnzanPreset(item.preset);
+              switchTab(item.actionTab);
+            });
+
+            card.querySelector('.complete-btn').addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (state.completedDays.includes(item.day)) {
+                state.completedDays = state.completedDays.filter(d => d !== item.day);
+              } else {
+                state.completedDays.push(item.day);
+                addStars(50, `🎉 Day ${item.day} Complete! +50 Stars!`);
+                playVictorySound();
+              }
+              saveState();
+              updateHeaderStats();
+              renderCurriculum();
+            });
+
+            curriculumList.appendChild(card);
+          });
+      }
+
+      document.getElementById('phase-filter').addEventListener('click', (e) => {
+        if (!e.target.classList.contains('chip')) return;
+        document.querySelectorAll('#phase-filter .chip').forEach(c => c.classList.remove('active'));
+        e.target.classList.add('active');
+        activePhase = e.target.dataset.phase;
+        renderCurriculum();
+      });
+
+      // =========================================================
+      // DUAL ABACUS LAB:
+      // 1) RAINBOW 10x10 (Exact match to attached photo!)
+      // 2) 1:4 SPEED SOROBAN
+      // =========================================================
+      // Exact colors from Top (Row 0) to Bottom (Row 9) in user's photo:
+      const RAINBOW_ROWS = [
+        { name: '1B', sub: 'Billion', color: '#E53935', val: 1000000000 },
+        { name: '100M', sub: '100 Mil', color: '#FDD835', val: 100000000 },
+        { name: '10M', sub: '10 Mil', color: '#1E88E5', val: 10000000 },
+        { name: '1M', sub: 'Million', color: '#43A047', val: 1000000 },
+        { name: '100K', sub: '100 Thous', color: '#FB8C00', val: 100000 },
+        { name: '10K', sub: '10 Thous', color: '#E53935', val: 10000 },
+        { name: '1K', sub: 'Thous', color: '#FDD835', val: 1000 },
+        { name: '100', sub: 'Hundr', color: '#1E88E5', val: 100 },
+        { name: '10', sub: 'Tens', color: '#43A047', val: 10 },
+        { name: '1', sub: 'Ones', color: '#FB8C00', val: 1 }
+      ];
+
+      // How many beads are slid to the LEFT (active) on each of the 10 rows (0..10)
+      let rainbowCounts = Array(10).fill(0);
+      let sorobanRods = Array.from({ length: 6 }, () => ({ heaven: 0, earth: 0 }));
+      let blindMode = false;
+      let currentTarget = 47;
+
+      const rainbowFrame = document.getElementById('rainbow-frame');
+      const tradeBanner = document.getElementById('trade-banner');
+      const sorobanGrid = document.getElementById('soroban-grid');
+      const sorobanFrame = document.getElementById('soroban-frame');
+      const rodDigitsEl = document.getElementById('rod-digits');
+      const abacusTotalEl = document.getElementById('abacus-total');
+      const labTargetText = document.getElementById('lab-target-text');
+      const labHintBanner = document.getElementById('lab-hint-banner');
+
+      function setAbacusModel(model) {
+        state.abacusModel = model;
+        saveState();
+        document.querySelectorAll('#abacus-model-switch .seg-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.model === model);
+        });
+        document.getElementById('rainbow-lab-wrap').style.display = model === 'rainbow' ? 'block' : 'none';
+        document.getElementById('soroban-lab-wrap').style.display = model === 'soroban' ? 'block' : 'none';
+        document.getElementById('abacus-type-badge').textContent = model === 'rainbow' ? 'Rainbow 10×10' : 'Speed Soroban 1:4';
+        document.getElementById('abacus-rule-title').textContent = model === 'rainbow' ? 'Rainbow Rule' : 'Soroban Rule';
+        document.getElementById('abacus-rule-sub').textContent = model === 'rainbow' ? 'Left = Active · Right = 0' : 'Top = 5 · Bottom = 1';
+        renderActiveAbacus();
+      }
+
+      document.getElementById('abacus-model-switch').addEventListener('click', (e) => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        playWoodClick(560, 0.04);
+        setAbacusModel(btn.dataset.model);
+      });
+
+      function renderRainbowAbacus() {
+        rainbowFrame.innerHTML = '';
+        const isHidden = blindMode && !rainbowFrame.classList.contains('peek-active');
+        let fullRowIdx = -1;
+
+        RAINBOW_ROWS.forEach((rowInfo, rIdx) => {
+          const activeCount = rainbowCounts[rIdx];
+          if (activeCount === 10 && rIdx > 0) fullRowIdx = rIdx;
+
+          const rowEl = document.createElement('div');
+          rowEl.className = 'rainbow-row';
+
+          const placeTag = document.createElement('div');
+          placeTag.className = 'rainbow-place-tag';
+          placeTag.innerHTML = `${rowInfo.name}<br/><span style="font-size:8px;opacity:0.8;">${rowInfo.sub}</span>`;
+          rowEl.appendChild(placeTag);
+
+          const wireBox = document.createElement('div');
+          wireBox.className = 'rainbow-wire-box';
+
+          const wireLine = document.createElement('div');
+          wireLine.className = 'rainbow-wire-line';
+          wireBox.appendChild(wireLine);
+
+          const leftGroup = document.createElement('div');
+          leftGroup.className = 'r-bead-group';
+
+          const rightGroup = document.createElement('div');
+          rightGroup.className = 'r-bead-group';
+
+          for (let b = 0; b < 10; b++) {
+            const bead = document.createElement('div');
+            const isLeft = b < activeCount;
+            bead.className = 'r-bead ' + (isLeft ? 'active-side' : 'inactive-side');
+            bead.style.background = rowInfo.color;
+            if (isHidden) bead.style.opacity = '0.08';
+
+            bead.addEventListener('click', () => {
+              // Tap bead b: if on left, set count = b; if on right, set count = b + 1
+              rainbowCounts[rIdx] = isLeft ? b : (b + 1);
+              playWoodClick(500 + (9 - rIdx) * 25);
+              renderActiveAbacus();
+            });
+
+            if (isLeft) leftGroup.appendChild(bead);
+            else rightGroup.appendChild(bead);
+          }
+
+          wireBox.appendChild(leftGroup);
+          wireBox.appendChild(rightGroup);
+          rowEl.appendChild(wireBox);
+
+          const countTag = document.createElement('div');
+          countTag.className = 'r-count-tag';
+          countTag.textContent = isHidden ? '?' : activeCount;
+          rowEl.appendChild(countTag);
+
+          rainbowFrame.appendChild(rowEl);
+        });
+
+        if (fullRowIdx !== -1) {
+          const fromRow = RAINBOW_ROWS[fullRowIdx].name;
+          const toRow = RAINBOW_ROWS[fullRowIdx - 1].name;
+          document.getElementById('trade-banner-text').textContent = `✨ ${fromRow} row has 10! Trade 10 → +1 on ${toRow}!`;
+          tradeBanner.style.display = 'flex';
+          tradeBanner.dataset.row = fullRowIdx;
+        } else {
+          tradeBanner.style.display = 'none';
+        }
+      }
+
+      document.getElementById('btn-do-trade').addEventListener('click', () => {
+        const rIdx = Number(tradeBanner.dataset.row);
+        if (rIdx > 0 && rainbowCounts[rIdx] === 10) {
+          rainbowCounts[rIdx] = 0;
+          rainbowCounts[rIdx - 1] = Math.min(10, rainbowCounts[rIdx - 1] + 1);
+          playVictorySound();
+          renderActiveAbacus();
+        }
+      });
+
+      function buildSoroban() {
+        sorobanGrid.querySelectorAll('.rod-col').forEach(el => el.remove());
+        for (let r = 0; r < 6; r++) {
+          const col = document.createElement('div');
+          col.className = 'rod-col';
+          const shaft = document.createElement('div');
+          shaft.className = 'rod-shaft';
+          col.appendChild(shaft);
+
+          const hBead = document.createElement('div');
+          hBead.className = 'bead heaven';
+          hBead.addEventListener('click', () => {
+            sorobanRods[r].heaven = sorobanRods[r].heaven ? 0 : 1;
+            playWoodClick(660);
+            renderActiveAbacus();
+          });
+          col.appendChild(hBead);
+
+          for (let b = 0; b < 4; b++) {
+            const eBead = document.createElement('div');
+            eBead.className = 'bead earth';
+            eBead.addEventListener('click', () => {
+              sorobanRods[r].earth = (b < sorobanRods[r].earth) ? b : (b + 1);
+              playWoodClick(520);
+              renderActiveAbacus();
+            });
+            col.appendChild(eBead);
+          }
+          sorobanGrid.appendChild(col);
+        }
+      }
+
+      function renderSoroban() {
+        const digitEls = rodDigitsEl.querySelectorAll('.rod-digit');
+        const cols = sorobanGrid.querySelectorAll('.rod-col');
+        const isHidden = blindMode && !sorobanFrame.classList.contains('peek-active');
+
+        cols.forEach((col, r) => {
+          const { heaven, earth } = sorobanRods[r];
+          digitEls[r].textContent = isHidden ? '?' : (heaven * 5 + earth);
+          const hBead = col.querySelector('.bead.heaven');
+          hBead.style.top = heaven ? '36px' : '6px';
+          hBead.classList.toggle('active', !!heaven);
+
+          col.querySelectorAll('.bead.earth').forEach((eb, idx) => {
+            const isActive = idx < earth;
+            eb.style.top = (isActive ? (86 + idx * 31) : (122 + idx * 31)) + 'px';
+            eb.classList.toggle('active', isActive);
+          });
+        });
+      }
+
+      function getCurrentAbacusTotal() {
+        if (state.abacusModel === 'rainbow') {
+          return rainbowCounts.reduce((sum, cnt, idx) => sum + cnt * RAINBOW_ROWS[idx].val, 0);
+        } else {
+          return sorobanRods.reduce((acc, rod) => acc * 10 + (rod.heaven * 5 + rod.earth), 0);
+        }
+      }
+
+      function renderActiveAbacus() {
+        if (state.abacusModel === 'rainbow') renderRainbowAbacus();
+        else renderSoroban();
+
+        const isHidden = blindMode && !sorobanFrame.classList.contains('peek-active') && !rainbowFrame.classList.contains('peek-active');
+        const total = getCurrentAbacusTotal();
+        abacusTotalEl.textContent = isHidden ? '🙈 Mind-Eye' : total.toLocaleString();
+
+        if (total === currentTarget) {
+          labTargetText.innerHTML = `🎉 Matched <strong>${currentTarget.toLocaleString()}</strong>!`;
+          labHintBanner.style.display = 'none';
+          addStars(15, `🎯 Bullseye ${currentTarget}! +15 Stars!`);
+          playVictorySound();
+          setTimeout(pickNewTarget, 1000);
+        }
+      }
+
+      function pickNewTarget() {
+        labHintBanner.style.display = 'none';
+        if (state.ageGroup === '7-8') currentTarget = Math.floor(Math.random() * 89) + 10;
+        else if (state.ageGroup === '9-10') currentTarget = Math.floor(Math.random() * 899) + 100;
+        else currentTarget = Math.floor(Math.random() * 4500) + 500;
+        labTargetText.textContent = `Make: ${currentTarget.toLocaleString()}`;
+      }
+
+      document.getElementById('btn-target-hint').addEventListener('click', () => {
+        const str = String(currentTarget);
+        const colorNames = ['Orange (1s)', 'Green (10s)', 'Blue (100s)', 'Yellow (1Ks)'];
+        const parts = str.split('').reverse().map((ch, idx) => {
+          const d = Number(ch);
+          return state.abacusModel === 'rainbow'
+            ? `${colorNames[idx]}: <strong>${d} beads left</strong>`
+            : `${colorNames[idx].split(' ')[1]}: <strong>${d}</strong> (${d >= 5 ? 'Top 5 + ' + (d - 5) : d + ' bottom'})`;
+        }).reverse();
+        labHintBanner.innerHTML = `🐼 <strong>Hint for ${currentTarget}:</strong> ` + parts.join(' · ');
+        labHintBanner.style.display = 'block';
+        playWoodClick(600, 0.04);
+      });
+
+      document.getElementById('btn-clear-abacus').addEventListener('click', () => {
+        rainbowCounts = Array(10).fill(0);
+        sorobanRods = Array.from({ length: 6 }, () => ({ heaven: 0, earth: 0 }));
+        playWoodClick(380, 0.06);
+        renderActiveAbacus();
+      });
+
+      document.getElementById('btn-blind-toggle').addEventListener('click', () => {
+        blindMode = !blindMode;
+        sorobanFrame.classList.toggle('blind-mode', blindMode);
+        document.getElementById('btn-blind-toggle').textContent = blindMode ? '👀 Show Beads' : '🙈 Mind-Eye';
+        renderActiveAbacus();
+      });
+
+      document.getElementById('btn-peek-abacus').addEventListener('click', () => {
+        if (!blindMode) return;
+        sorobanFrame.classList.add('peek-active');
+        rainbowFrame.classList.add('peek-active');
+        renderActiveAbacus();
+        setTimeout(() => {
+          sorobanFrame.classList.remove('peek-active');
+          rainbowFrame.classList.remove('peek-active');
+          renderActiveAbacus();
+        }, 1000);
+      });
+
+      document.getElementById('btn-new-target').addEventListener('click', () => {
+        pickNewTarget();
+        playWoodClick(540);
+      });
+
+      // ---------- BEAD NINJA REFLEX ARCADE ----------
+      const REFLEX_BANK = [
+        // Rainbow 10-Trade Drills
+        { cat: 'rainbow', start: 8, add: 5, ans: 'Trade 10 → +1 Green (10s), Leave 3 Orange', tag: '10-Trade', wrong: ['Leave 13 Orange beads on row', 'Trade 5 → +1 Blue (100s)', 'Slide 3 Orange back to right'], hint: '8 + 5 = 13! Fill all 10 Orange beads, trade 10 for +1 Green (10s), leaving 3 Orange!' },
+        { cat: 'rainbow', start: 7, add: 7, ans: 'Trade 10 → +1 Green (10s), Leave 4 Orange', tag: '10-Trade', wrong: ['Leave 4 Green and 1 Orange', 'Trade 10 → +1 Blue (100s)', 'Leave 2 Orange beads'], hint: '7 + 7 = 14! Trade 10 Orange for +1 Green (10s), leaving 4 Orange beads!' },
+        { cat: 'rainbow', start: 9, add: 6, ans: 'Trade 10 → +1 Green (10s), Leave 5 Orange', tag: '10-Trade', wrong: ['Leave 6 Orange beads', 'Trade 10 → +2 Green (10s)', 'Leave 3 Orange beads'], hint: '9 + 6 = 15! Trade 10 Orange for +1 Green (10s), leaving 5 Orange beads!' },
+        // 5-Friends
+        { cat: 'small', start: 4, add: 3, ans: 'Top 5 Down, 2 Bottom Down', tag: '+5, −2', wrong: ['Take 7 Away, Carry +10', 'Top 5 Down, 3 Bottom Down', 'Take 3 Away, Carry +10'], hint: 'Need +3 on 4 → Pull Top 5 Down (+5) & push 2 Bottom Down (−2) = 7.' },
+        { cat: 'small', start: 3, add: 4, ans: 'Top 5 Down, 1 Bottom Down', tag: '+5, −1', wrong: ['Take 6 Away, Carry +10', 'Top 5 Down, 4 Bottom Down', 'Take 4 Away, Carry +10'], hint: 'Need +4 on 3 → Pull Top 5 Down (+5) & push 1 Bottom Down (−1) = 7.' },
+        { cat: 'small', start: 4, add: 2, ans: 'Top 5 Down, 3 Bottom Down', tag: '+5, −3', wrong: ['Take 8 Away, Carry +10', 'Top 5 Down, 2 Bottom Down', 'Take 2 Away, Carry +10'], hint: 'Need +2 on 4 → Pull Top 5 Down (+5) & push 3 Bottom Down (−3) = 6.' },
+        // 10-Friends
+        { cat: 'big', start: 8, add: 9, ans: 'Take 1 Away, Carry +10 Left', tag: '−1, +10', wrong: ['Top 5 Down, 1 Bottom Down', 'Take 9 Away, Carry +10 Left', 'Take 2 Away, Carry +10 Left'], hint: '9’s 10-Friend is 1 → Take 1 away (−1) and carry +10 left = 17.' },
+        { cat: 'big', start: 7, add: 8, ans: 'Take 2 Away, Carry +10 Left', tag: '−2, +10', wrong: ['Top 5 Down, 2 Bottom Down', 'Take 8 Away, Carry +10 Left', 'Take 3 Away, Carry +10 Left'], hint: '8’s 10-Friend is 2 → Take 2 away (−2) and carry +10 left = 15.' },
+        { cat: 'big', start: 9, add: 7, ans: 'Take 3 Away, Carry +10 Left', tag: '−3, +10', wrong: ['Take 7 Away, Carry +10 Left', 'Top 5 Down, 3 Bottom Down', 'Take 2 Away, Carry +10 Left'], hint: '7’s 10-Friend is 3 → Take 3 away (−3) and carry +10 left = 16.' },
+        // Super Combo
+        { cat: 'combo', start: 6, add: 7, ans: '2 Bottom Up, Top 5 Up, Carry +10', tag: '+2, −5, +10', wrong: ['Take 3 Away, Carry +10 Left', 'Top 5 Down, 2 Bottom Down', 'Take 7 Away, Carry +10 Left'], hint: '6 + 7 = 13 → Push 2 Bottom Up (+2), flick Top 5 Up (−5), carry +10 left!' },
+        { cat: 'combo', start: 7, add: 6, ans: '1 Bottom Up, Top 5 Up, Carry +10', tag: '+1, −5, +10', wrong: ['Take 4 Away, Carry +10 Left', 'Top 5 Down, 4 Bottom Down', 'Take 6 Away, Carry +10 Left'], hint: '7 + 6 = 13 → Push 1 Bottom Up (+1), flick Top 5 Up (−5), carry +10 left!' }
+      ];
+
+      let reflexMode = 'all';
+      let reflexStreak = 0;
+      let currentReflex = null;
+
+      function renderMiniRod(num) {
+        const has5 = num >= 5;
+        const ones = num % 5;
+        let dots = `<span style="margin-right:6px;">Start = <strong>${num}</strong></span>`;
+        dots += `<span class="mini-dot ${has5 ? 'h-on' : ''}"></span><span style="margin:0 4px; opacity:0.6;">|</span>`;
+        for (let i = 0; i < 4; i++) dots += `<span class="mini-dot ${i < ones ? 'e-on' : ''}"></span>`;
+        document.getElementById('mini-rod-visual').innerHTML = `<div class="mini-beads-row">${dots}</div>`;
+      }
+
+      function setReflexMode(mode) {
+        reflexMode = mode;
+        document.querySelectorAll('#reflex-mode-filter .chip').forEach(c => c.classList.toggle('active', c.dataset.rmode === mode));
+        nextReflexQuestion();
+      }
+
+      document.getElementById('reflex-mode-filter').addEventListener('click', (e) => {
+        if (e.target.classList.contains('chip')) setReflexMode(e.target.dataset.rmode);
+      });
+
+      function nextReflexQuestion() {
+        const pool = reflexMode === 'all' ? REFLEX_BANK : REFLEX_BANK.filter(q => q.cat === reflexMode);
+        currentReflex = pool[Math.floor(Math.random() * pool.length)];
+
+        renderMiniRod(currentReflex.start);
+        document.getElementById('reflex-question').textContent = `${currentReflex.start} + ${currentReflex.add}`;
+        document.getElementById('reflex-hint').textContent = 'Tap the right bead move!';
+
+        const choices = [
+          { label: currentReflex.ans, tag: currentReflex.tag, correct: true },
+          ...currentReflex.wrong.map(w => ({ label: w, tag: '', correct: false }))
+        ].sort(() => Math.random() - 0.5);
+
+        const optContainer = document.getElementById('reflex-options');
+        optContainer.innerHTML = '';
+
+        choices.forEach(item => {
+          const btn = document.createElement('button');
+          btn.className = 'reflex-opt-btn';
+          btn.innerHTML = `<span>${item.label}</span>${item.tag ? `<span class="badge badge-purple">${item.tag}</span>` : ''}`;
+          btn.addEventListener('click', () => {
+            if (item.correct) {
+              btn.classList.add('correct');
+              reflexStreak++;
+              if (reflexStreak > state.reflexBest) {
+                state.reflexBest = reflexStreak;
+                saveState();
+              }
+              document.getElementById('reflex-streak').textContent = reflexStreak;
+              document.getElementById('reflex-best').textContent = state.reflexBest;
+              addStars(10, reflexStreak % 5 === 0 ? `🔥 ${reflexStreak} Streak! +10 Stars!` : null);
+              playVictorySound();
+              setTimeout(nextReflexQuestion, 500);
+            } else {
+              btn.classList.add('wrong');
+              reflexStreak = 0;
+              document.getElementById('reflex-streak').textContent = 0;
+              document.getElementById('reflex-hint').textContent = '🐼 ' + currentReflex.hint;
+              playWoodClick(220, 0.12);
+            }
+          });
+          optContainer.appendChild(btn);
+        });
+      }
+
+      document.getElementById('btn-show-formula').addEventListener('click', () => {
+        if (currentReflex) document.getElementById('reflex-hint').textContent = '🐼 ' + currentReflex.hint;
+      });
+
+      // ---------- FLASH ROCKET (SPEED ANZAN) ----------
+      const VIDEO_SEQUENCE = [
+        467, 582, 839, 327, 982, 456, 341, 384, 995, 267,
+        476, 598, 236, 991, 294, 358, 672, 465, 789, 315
+      ]; // Sum = 10,834
+
+      let activePreset = 'age7';
+      let anzanTimer = null;
+      let anzanSequence = [];
+      let anzanExpectedSum = 0;
+
+      const cfgDigits = document.getElementById('cfg-digits');
+      const cfgCount = document.getElementById('cfg-count');
+      const cfgSpeed = document.getElementById('cfg-speed');
+      const cfgVoice = document.getElementById('cfg-voice');
+      const anzanDisplay = document.getElementById('anzan-display');
+      const anzanSub = document.getElementById('anzan-sub');
+      const anzanStepCounter = document.getElementById('anzan-step-counter');
+      const anzanSpeedBadge = document.getElementById('anzan-speed-badge');
+
+      function applyAnzanPreset(presetKey) {
+        activePreset = presetKey;
+        document.querySelectorAll('#anzan-presets .chip').forEach(c => c.classList.toggle('active', c.dataset.preset === presetKey));
+        const label = document.getElementById('anzan-preset-label');
+        if (presetKey === 'age7') {
+          cfgDigits.value = '1'; cfgCount.value = '5'; cfgSpeed.value = '1800';
+          label.textContent = '🐣 Ages 7–8 Starter';
+        } else if (presetKey === 'age9') {
+          cfgDigits.value = '2'; cfgCount.value = '6'; cfgSpeed.value = '1400';
+          label.textContent = '🦊 Ages 9–10 Explorer';
+        } else if (presetKey === 'age11') {
+          cfgDigits.value = '3'; cfgCount.value = '8'; cfgSpeed.value = '1100';
+          label.textContent = '🐯 Age 11 Ninja';
+        } else {
+          cfgDigits.value = '3'; cfgCount.value = '20'; cfgSpeed.value = '850';
+          label.textContent = '🏆 Video Boss Challenge';
+        }
+        anzanStepCounter.textContent = `Ready · ${cfgCount.value} Numbers`;
+        anzanSpeedBadge.textContent = `${(Number(cfgSpeed.value) / 1000).toFixed(2)}s / num`;
+      }
+
+      [cfgDigits, cfgCount, cfgSpeed].forEach(el => {
+        el.addEventListener('change', () => {
+          activePreset = 'custom';
+          document.querySelectorAll('#anzan-presets .chip').forEach(c => c.classList.remove('active'));
+          document.getElementById('anzan-preset-label').textContent = 'Custom Rocket';
+          anzanStepCounter.textContent = `Ready · ${cfgCount.value} Numbers`;
+          anzanSpeedBadge.textContent = `${(Number(cfgSpeed.value) / 1000).toFixed(2)}s / num`;
+        });
+      });
+
+      document.getElementById('anzan-presets').addEventListener('click', (e) => {
+        if (e.target.classList.contains('chip')) applyAnzanPreset(e.target.dataset.preset);
+      });
+
+      function speakNumber(num) {
+        if (cfgVoice.value === 'off') return;
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(String(num));
+            utter.rate = Number(cfgSpeed.value) <= 950 ? 1.35 : 1.1;
+            window.speechSynthesis.speak(utter);
+          }
+        } catch (e) {}
+      }
+
+      function stopAnzan() {
+        if (anzanTimer) { clearInterval(anzanTimer); anzanTimer = null; }
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+        document.getElementById('btn-start-anzan').style.display = 'inline-flex';
+        document.getElementById('btn-stop-anzan').style.display = 'none';
+      }
+
+      document.getElementById('btn-stop-anzan').addEventListener('click', () => {
+        stopAnzan();
+        anzanDisplay.textContent = 'PAUSED';
+        anzanSub.textContent = 'Tap Launch Rocket to try again!';
+      });
+
+      document.getElementById('btn-start-anzan').addEventListener('click', () => {
+        stopAnzan();
+        document.getElementById('anzan-answer-box').style.display = 'none';
+        document.getElementById('anzan-result-box').style.display = 'none';
+        document.getElementById('anzan-user-input').value = '';
+
+        const digits = Number(cfgDigits.value);
+        const count = Number(cfgCount.value);
+        const intervalMs = Number(cfgSpeed.value);
+
+        if (activePreset === 'video' && digits === 3 && count === 20) {
+          anzanSequence = [...VIDEO_SEQUENCE];
+        } else {
+          const min = Math.pow(10, digits - 1);
+          const max = Math.pow(10, digits) - 1;
+          anzanSequence = Array.from({ length: count }, () => Math.floor(Math.random() * (max - min + 1)) + min);
+        }
+        anzanExpectedSum = anzanSequence.reduce((a, b) => a + b, 0);
+
+        document.getElementById('btn-start-anzan').style.display = 'none';
+        document.getElementById('btn-stop-anzan').style.display = 'inline-flex';
+
+        let countdown = 3;
+        anzanDisplay.textContent = '3...';
+        anzanSub.textContent = 'Clear your abacus to 0!';
+        playWoodClick(600, 0.05);
+
+        const cdTimer = setInterval(() => {
+          countdown--;
+          if (countdown > 0) {
+            anzanDisplay.textContent = countdown + '...';
+            playWoodClick(600, 0.05);
+          } else {
+            clearInterval(cdTimer);
+            let idx = -1;
+            anzanTimer = setInterval(() => {
+              idx++;
+              if (idx >= anzanSequence.length) {
+                stopAnzan();
+                anzanDisplay.textContent = '＝ ?';
+                anzanSub.textContent = 'Read your beads from left to right!';
+                playVictorySound();
+                document.getElementById('anzan-answer-box').style.display = 'flex';
+                document.getElementById('anzan-user-input').focus();
+                return;
+              }
+              const num = anzanSequence[idx];
+              anzanStepCounter.textContent = `#${idx + 1} of ${anzanSequence.length}`;
+              anzanSub.textContent = (idx === 7 && anzanSequence.length >= 15)
+                ? '💪 Ninja Arm-Fold! Picture the beads in your mind!'
+                : 'Add Left → Right!';
+              if (cfgVoice.value === 'blind') {
+                anzanDisplay.textContent = '🎧';
+              } else {
+                anzanDisplay.textContent = num;
+                anzanDisplay.classList.remove('flash-pop');
+                void anzanDisplay.offsetWidth;
+                anzanDisplay.classList.add('flash-pop');
+              }
+              playWoodClick(idx % 2 === 0 ? 540 : 490, 0.035);
+              speakNumber(num);
+            }, intervalMs);
+          }
+        }, 650);
+      });
+
+      document.getElementById('btn-check-anzan').addEventListener('click', () => {
+        const rawVal = document.getElementById('anzan-user-input').value.trim();
+        if (!rawVal) return;
+        const userAns = Number(rawVal);
+        const isCorrect = userAns === anzanExpectedSum;
+
+        const resBox = document.getElementById('anzan-result-box');
+        const resBanner = document.getElementById('anzan-result-banner');
+        const breakdown = document.getElementById('anzan-breakdown');
+
+        resBox.style.display = 'flex';
+        if (isCorrect) {
+          const earned = anzanSequence.length * 10;
+          addStars(earned, `🚀 Bullseye! +${earned} Stars!`);
+          playVictorySound();
+          resBanner.style.background = 'var(--green-soft)';
+          resBanner.style.color = 'var(--green)';
+          resBanner.innerHTML = `🎉 SUPERSTAR! <strong>${anzanExpectedSum.toLocaleString()}</strong> is exact! (+${earned} Stars)`;
+        } else {
+          playWoodClick(220, 0.14);
+          resBanner.style.background = 'var(--red-soft)';
+          resBanner.style.color = 'var(--red)';
+          resBanner.innerHTML = `You wrote <strong>${userAns.toLocaleString()}</strong> · Correct total: <strong>${anzanExpectedSum.toLocaleString()}</strong>`;
+        }
+
+        let running = 0;
+        breakdown.innerHTML = `<strong>🐼 Step-by-Step Bead Trace:</strong><br/>` +
+          anzanSequence.map((n, i) => {
+            running += n;
+            return `${String(i + 1).padStart(2, '0')}. +${n}  →  [${running.toLocaleString()}]`;
+          }).join('<br/>');
+      });
+
+      // =========================================================
+      // BELT EXAMS (THEORY + PRACTICAL + CERTIFICATES)
+      // =========================================================
+      const EXAMS = [
+        {
+          id: 'yellow',
+          beltName: 'Yellow Belt',
+          icon: '🟡',
+          subtitle: 'Days 1–4 · Rainbow Place Value, 10-Trade & 1-Digit Speed',
+          questions: [
+            { type: 'mcq', tag: 'Theory · Rainbow Abacus', prompt: 'On your 10-row Rainbow Abacus, the bottom Orange row is Ones (1s). What place value is the Green row right above it?', options: ['Tens (10s)', 'Hundreds (100s)', 'Thousands (1,000s)', 'Fives (5s)'], answer: 'Tens (10s)' },
+            { type: 'mcq', tag: 'Theory · 10-Trade Rule', prompt: 'When all 10 Orange beads slide to the left, what do you do next?', options: ['Slide all 10 back right and slide +1 Green bead left', 'Leave all 10 on the left forever', 'Clear the whole abacus to 0', 'Slide +1 Red bead at the very top'], answer: 'Slide all 10 back right and slide +1 Green bead left' },
+            { type: 'mcq', tag: 'Theory · 10-Friends', prompt: 'What is the 10-Friend move for adding +9 on a rod?', options: ['Take 1 away (−1) and carry +10 left', 'Take 9 away (−9) and carry +10 left', 'Add +5 and take 4 away', 'Take 2 away (−2) and carry +10 left'], answer: 'Take 1 away (−1) and carry +10 left' },
+            { type: 'practical_calc', tag: 'Practical · Mental / Rainbow Abacus', prompt: 'Use your Rainbow Abacus or Mind-Eye to solve: 8 + 7 + 9 + 6 = ?', answer: 30 },
+            { type: 'practical_flash', tag: 'Practical · Timed Flash Test', prompt: 'Watch these 4 numbers flash and enter the total:', seq: [6, 8, 7, 9], speed: 1500, answer: 30 }
+          ]
+        },
+        {
+          id: 'green',
+          beltName: 'Green Belt',
+          icon: '🟢',
+          subtitle: 'Days 5–8 · Left-to-Right 2-Digit Math & Mind-Eye',
+          questions: [
+            { type: 'mcq', tag: 'Theory · Processing Direction', prompt: 'In mental abacus calculation, which column do you add FIRST when adding +47?', options: ['Tens (+40) first, then Ones (+7)', 'Ones (+7) first, then Tens (+40)', 'Both at the exact same time', 'Whichever bead is closer'], answer: 'Tens (+40) first, then Ones (+7)' },
+            { type: 'mcq', tag: 'Theory · Domino Carry', prompt: 'Your abacus shows 99 (9 Green Tens, 9 Orange Ones). You add +1. What beads stay on the left?', options: ['1 Blue (100s) bead only (= 100)', '10 Green and 10 Orange beads', '9 Blue beads (= 900)', '1 Yellow bead (= 1,000)'], answer: '1 Blue (100s) bead only (= 100)' },
+            { type: 'practical_calc', tag: 'Practical · 2-Digit Left-to-Right', prompt: 'Solve Left-to-Right: 34 + 48 + 19 = ?', answer: 101 },
+            { type: 'practical_calc', tag: 'Practical · 2-Digit Chain', prompt: 'Solve Left-to-Right: 67 + 28 + 35 = ?', answer: 130 },
+            { type: 'practical_flash', tag: 'Practical · 2-Digit Flash Rocket', prompt: 'Watch these 4 two-digit numbers and enter the sum:', seq: [24, 35, 18, 23], speed: 1400, answer: 100 }
+          ]
+        },
+        {
+          id: 'blue',
+          beltName: 'Blue Belt',
+          icon: '🔵',
+          subtitle: 'Days 9–11 · 3-Digit 3-Beat Rhythm & Crossing 1,000',
+          questions: [
+            { type: 'mcq', tag: 'Theory · 3-Beat Rhythm', prompt: 'To add +582 on the abacus, what are the 3 beats from left to right?', options: ['+500 (Blue), then +80 (Green), then +2 (Orange)', '+2 (Orange), then +80 (Green), then +500 (Blue)', '+80, then +500, then +2', 'Add 5+8+2 on the Ones row'], answer: '+500 (Blue), then +80 (Green), then +2 (Orange)' },
+            { type: 'mcq', tag: 'Theory · Working Memory', prompt: 'Why does mental abacus beat repeating number words in your head?', options: ['Bead pictures use visual memory instead of colliding with spoken words', 'Words are always wrong', 'You use a hidden calculator', 'You only add the last digit'], answer: 'Bead pictures use visual memory instead of colliding with spoken words' },
+            { type: 'practical_calc', tag: 'Practical · Video Opening Pair', prompt: 'Solve the opening two 3-digit numbers from the video: 467 + 582 = ?', answer: 1049 },
+            { type: 'practical_calc', tag: 'Practical · 3-Digit Chain', prompt: 'Solve: 234 + 518 + 362 = ?', answer: 1114 },
+            { type: 'practical_flash', tag: 'Practical · 3-Digit Flash Test', prompt: 'Watch these 4 three-digit numbers and enter the total:', seq: [215, 340, 125, 320], speed: 1300, answer: 1000 }
+          ]
+        },
+        {
+          id: 'black',
+          beltName: 'Dragon Black Belt',
+          icon: '👑',
+          subtitle: 'Days 12–14 · Championship Theory & Sub-Second Speed',
+          questions: [
+            { type: 'mcq', tag: 'Theory · Biomechanics', prompt: 'Why did the boy in the video fold his arms halfway through the 20 numbers?', options: ['To remove hand muscle speed limits and finish with pure visual imagery', 'Because he forgot the numbers', 'Because the abacus broke', 'To count on his elbows'], answer: 'To remove hand muscle speed limits and finish with pure visual imagery' },
+            { type: 'mcq', tag: 'Theory · Super Combo', prompt: 'On a 1:4 Soroban showing 6, how do you add +7 in one sweep?', options: ['+2 Bottom Up, Top 5 Up (−5), Carry +10 Left (= 13)', '−3 Bottom Down, Carry +10 Left', 'Top 5 Down, +2 Bottom Up', 'Clear rod to 0'], answer: '+2 Bottom Up, Top 5 Up (−5), Carry +10 Left (= 13)' },
+            { type: 'practical_calc', tag: 'Practical · Video 4-Number Sprint', prompt: 'Solve the first four 3-digit numbers from the video: 467 + 582 + 839 + 327 = ?', answer: 2215 },
+            { type: 'practical_flash', tag: 'Practical · Fast 3-Digit Flash', prompt: 'Watch these 5 three-digit numbers at 1.0s speed:', seq: [312, 425, 263, 510, 490], speed: 1000, answer: 2000 },
+            { type: 'practical_flash', tag: 'Practical · Mini Championship Sprint', prompt: 'Final Sprint! 6 three-digit numbers at 0.90s speed:', seq: [467, 582, 839, 327, 982, 456], speed: 900, answer: 3653 }
+          ]
+        }
+      ];
+
+      let activeExam = null;
+      let examQIdx = 0;
+      let examCorrectCount = 0;
+      let examFlashTimer = null;
+
+      function renderExamsTab() {
+        const shelf = document.getElementById('belt-shelf');
+        shelf.innerHTML = '';
+        let earnedTotal = 0;
+
+        EXAMS.forEach(ex => {
+          const score = state.passedExams[ex.id];
+          const passed = typeof score === 'number' && score >= 80;
+          if (passed) earnedTotal++;
+          const slot = document.createElement('div');
+          slot.className = 'belt-slot' + (passed ? ' earned' : '');
+          slot.innerHTML = `
+            <span class="b-icon">${ex.icon}</span>
+            <span class="b-name">${ex.beltName}</span>
+            <span class="b-status">${passed ? `Passed (${score}%)` : 'Locked'}</span>
+          `;
+          shelf.appendChild(slot);
+        });
+        document.getElementById('belts-count').textContent = earnedTotal;
+
+        const list = document.getElementById('exam-list');
+        list.innerHTML = '';
+        EXAMS.forEach(ex => {
+          const score = state.passedExams[ex.id];
+          const passed = typeof score === 'number' && score >= 80;
+          const card = document.createElement('div');
+          card.className = 'exam-card';
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div style="font-size:16px; font-weight:900;">${ex.icon} ${ex.beltName} Exam</div>
+              <span class="badge ${passed ? 'badge-green' : 'badge-orange'}">${passed ? `✓ Best: ${score}%` : '5 Questions · Pass 80%'}</span>
+            </div>
+            <p class="kid-text">${ex.subtitle}</p>
+            <button class="btn ${passed ? 'btn-tonal' : 'btn-primary'} btn-sm start-exam-btn">
+              ${passed ? '🔄 Retake Exam' : '📝 Start Belt Exam'}
+            </button>
+          `;
+          card.querySelector('.start-exam-btn').addEventListener('click', () => startExam(ex));
+          list.appendChild(card);
+        });
+      }
+
+      function startExam(examObj) {
+        if (examFlashTimer) clearInterval(examFlashTimer);
+        activeExam = examObj;
+        examQIdx = 0;
+        examCorrectCount = 0;
+        document.getElementById('exam-result-area').style.display = 'none';
+        document.getElementById('exam-list').style.display = 'none';
+        document.getElementById('exam-runner-box').style.display = 'flex';
+        document.getElementById('exam-runner-title').textContent = `${examObj.icon} ${examObj.beltName} Exam`;
+        renderExamQuestion();
+      }
+
+      document.getElementById('btn-quit-exam').addEventListener('click', () => {
+        if (examFlashTimer) clearInterval(examFlashTimer);
+        document.getElementById('exam-runner-box').style.display = 'none';
+        document.getElementById('exam-list').style.display = 'flex';
+      });
+
+      function renderExamQuestion() {
+        if (examFlashTimer) clearInterval(examFlashTimer);
+        if (examQIdx >= activeExam.questions.length) {
+          finishExam();
+          return;
+        }
+
+        const q = activeExam.questions[examQIdx];
+        document.getElementById('exam-q-counter').textContent = `Question ${examQIdx + 1} / ${activeExam.questions.length}`;
+        document.getElementById('exam-score-live').textContent = `Correct: ${examCorrectCount}`;
+        const stage = document.getElementById('exam-stage-area');
+        stage.innerHTML = '';
+
+        const headerBadge = `<div style="margin-bottom:6px;"><span class="badge badge-blue">${q.tag}</span></div>`;
+
+        if (q.type === 'mcq') {
+          stage.innerHTML = `${headerBadge}<div class="exam-q-box">${q.prompt}</div><div class="reflex-options" id="ex-mcq-opts"></div>`;
+          const optsBox = document.getElementById('ex-mcq-opts');
+          q.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'reflex-opt-btn';
+            btn.textContent = opt;
+            btn.addEventListener('click', () => {
+              const ok = opt === q.answer;
+              btn.classList.add(ok ? 'correct' : 'wrong');
+              if (ok) { examCorrectCount++; playVictorySound(); }
+              else playWoodClick(220, 0.12);
+              setTimeout(() => { examQIdx++; renderExamQuestion(); }, 650);
+            });
+            optsBox.appendChild(btn);
+          });
+        } else if (q.type === 'practical_calc') {
+          stage.innerHTML = `
+            ${headerBadge}
+            <div class="exam-q-box">${q.prompt}</div>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <input type="number" inputmode="numeric" class="answer-input" id="ex-num-in" placeholder="Answer..." />
+              <button class="btn btn-green" id="ex-num-sub">Submit</button>
+            </div>
+          `;
+          document.getElementById('ex-num-sub').addEventListener('click', () => {
+            const val = Number(document.getElementById('ex-num-in').value.trim());
+            if (val === q.answer) { examCorrectCount++; playVictorySound(); }
+            else playWoodClick(220, 0.12);
+            examQIdx++;
+            renderExamQuestion();
+          });
+        } else if (q.type === 'practical_flash') {
+          stage.innerHTML = `
+            ${headerBadge}
+            <div class="exam-q-box">${q.prompt}</div>
+            <div class="exam-flash-stage" id="ex-flash-num">READY</div>
+            <div id="ex-flash-input-wrap" style="display:none; gap:8px; margin-top:8px;">
+              <input type="number" inputmode="numeric" class="answer-input" id="ex-flash-in" placeholder="Total..." />
+              <button class="btn btn-green" id="ex-flash-sub">Submit</button>
+            </div>
+          `;
+          let i = -1;
+          const display = document.getElementById('ex-flash-num');
+          examFlashTimer = setInterval(() => {
+            i++;
+            if (i >= q.seq.length) {
+              clearInterval(examFlashTimer);
+              display.textContent = '＝ ?';
+              const wrap = document.getElementById('ex-flash-input-wrap');
+              wrap.style.display = 'flex';
+              document.getElementById('ex-flash-in').focus();
+              return;
+            }
+            display.textContent = q.seq[i];
+            playWoodClick(540, 0.04);
+          }, q.speed);
+
+          document.getElementById('ex-flash-sub').addEventListener('click', () => {
+            const val = Number(document.getElementById('ex-flash-in').value.trim());
+            if (val === q.answer) { examCorrectCount++; playVictorySound(); }
+            else playWoodClick(220, 0.12);
+            examQIdx++;
+            renderExamQuestion();
+          });
+        }
+      }
+
+      function finishExam() {
+        document.getElementById('exam-runner-box').style.display = 'none';
+        document.getElementById('exam-list').style.display = 'flex';
+
+        const pct = Math.round((examCorrectCount / activeExam.questions.length) * 100);
+        const passed = pct >= 80;
+        const resArea = document.getElementById('exam-result-area');
+        resArea.style.display = 'flex';
+
+        if (passed) {
+          const prev = state.passedExams[activeExam.id] || 0;
+          if (pct > prev) state.passedExams[activeExam.id] = pct;
+          addStars(150, `🎓 ${activeExam.beltName} Unlocked! +150 Stars!`);
+          playVictorySound();
+          saveState();
+          updateHeaderStats();
+          renderExamsTab();
+
+          const kidName = state.studentName || 'Super Math Champion';
+          resArea.innerHTML = `
+            <div class="certificate-card">
+              <div style="font-size:36px;">${activeExam.icon}🏆</div>
+              <div style="font-size:11px; font-weight:900; letter-spacing:1px; color:#B26A00; text-transform:uppercase; margin-top:4px;">Zhuxinsuan Kids Academy</div>
+              <h3 style="margin:4px 0; font-size:20px; font-weight:900; color:#3E2723;">Official ${activeExam.beltName} Certificate</h3>
+              <p style="font-size:13px; color:#6D5D52; margin:4px 0 10px;">Awarded to:</p>
+              <input type="text" class="text-input" id="cert-name-input" value="${kidName}" placeholder="Type your name here..." style="text-align:center; font-size:18px; margin-bottom:10px;" />
+              <div style="font-size:14px; font-weight:800; color:#2E7D32;">Score: ${examCorrectCount}/${activeExam.questions.length} (${pct}%) · Theory & Practical Verified!</div>
+              <div style="font-size:11.5px; color:#795548; margin-top:6px;">📸 Take a screenshot to share with your uncle & family!</div>
+            </div>
+          `;
+          document.getElementById('cert-name-input').addEventListener('input', (e) => {
+            state.studentName = e.target.value;
+            saveState();
+          });
+        } else {
+          playWoodClick(200, 0.15);
+          resArea.innerHTML = `
+            <div class="card" style="border-color:var(--red); background:var(--red-soft);">
+              <h3 class="card-title" style="color:var(--red);">Keep Practicing! Score: ${pct}% (Need 80%)</h3>
+              <p class="kid-text" style="margin-top:4px;">You got <strong>${examCorrectCount} out of ${activeExam.questions.length}</strong> right! Review the Theory cards and practice on your Rainbow Abacus, then try again!</p>
+            </div>
+          `;
+        }
+      }
+
+      // ---------- INIT ----------
+      document.getElementById('reflex-best').textContent = state.reflexBest;
+      document.querySelectorAll('.age-btn').forEach(b => b.classList.toggle('active', b.dataset.age === state.ageGroup));
+      updateHeaderStats();
+      renderCurriculum();
+      buildSoroban();
+      setAbacusModel(state.abacusModel);
+      pickNewTarget();
+      nextReflexQuestion();
+      renderExamsTab();
+      if (state.ageGroup === '7-8') applyAnzanPreset('age7');
+      else if (state.ageGroup === '9-10') applyAnzanPreset('age9');
+      else applyAnzanPreset('age11');
+    })();
+  </script>
+</body>
+</html>
